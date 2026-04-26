@@ -48,7 +48,6 @@ export default function Register() {
       <div style={styles.card}>
         {/* Header */}
         <div style={styles.header}>
-          <div style={styles.icon}>✨</div>
           <h1 style={styles.title}>Create account</h1>
           <p style={styles.subtitle}>Join BookAI and discover your next read</p>
         </div>

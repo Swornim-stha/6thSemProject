@@ -1,0 +1,19 @@
+{
+  "name": "book-recommender",
+  "version": "1.0.0",
+  "description": "A book recommendation system built with Flask and React",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && python app.py",
+    "frontend": "cd frontend && npm run dev",
+    "setup": "npm install && cd backend && python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt && cd ../frontend && npm install",
+    "install-deps": "cd backend && python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt && cd ../frontend && npm install",
+    "lint": "cd frontend && npm run lint",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

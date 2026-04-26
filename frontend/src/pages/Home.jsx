@@ -40,11 +40,11 @@ export default function Home() {
       <section style={styles.hero}>
         <div style={styles.heroInner}>
           <h1 style={styles.heroTitle}>
-            Hello, <span style={styles.heroAccent}>{user?.username}</span> 👋
+            Hello, <span style={styles.heroAccent}>{user?.username}</span>
           </h1>
           <p style={styles.heroSub}>
-            Discover books tailored to your taste using AI-powered
-            recommendations.
+            Discover books tailored to your taste using TF-IDF and cosine
+            similarity algorithms. Dive into personalized
           </p>
           <div style={styles.heroActions}>
             <button

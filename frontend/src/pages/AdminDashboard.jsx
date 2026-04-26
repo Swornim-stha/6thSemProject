@@ -113,6 +113,13 @@ export default function AdminDashboard() {
       (parseFloat(form.rating) < 0 || parseFloat(form.rating) > 5)
     )
       return "Rating must be between 0 and 5";
+    if (form.year) {
+      const year = parseInt(form.year);
+      const currentYear = new Date().getFullYear();
+      if (isNaN(year)) return "Year must be a valid number";
+      if (year > currentYear)
+        return `Year cannot be in the future (current year: ${currentYear})`;
+    }
     return null;
   };
 

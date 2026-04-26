@@ -3,6 +3,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from extensions import db
 from models.book import Book
 from models.user import User
+from datetime import datetime
 
 books_bp = Blueprint("books", __name__)
 
@@ -10,6 +11,29 @@ books_bp = Blueprint("books", __name__)
 def is_admin(user_id):
     user = User.query.get(int(user_id))
     return user and user.is_admin
+
+
+def validate_rating(rating):
+    """Validate rating is between 0 and 5"""
+    try:
+        r = float(rating)
+        if r < 0 or r > 5:
+            return "Rating must be between 0 and 5"
+    except (TypeError, ValueError):
+        return "Rating must be a valid number"
+    return None
+
+
+def validate_year(year):
+    """Validate year is not a future date"""
+    try:
+        y = int(year)
+        current_year = datetime.now().year
+        if y > current_year:
+            return f"Year cannot be in the future (current year: {current_year})"
+    except (TypeError, ValueError):
+        return "Year must be a valid number"
+    return None
 
 
 # ─── GET ALL BOOKS (with search, filter, pagination) ─────────
@@ -81,6 +105,18 @@ def add_book():
         if not data.get(field):
             return jsonify({"error": f"{field} is required"}), 400
 
+    # Validate rating if provided
+    if data.get("rating") is not None:
+        rating_error = validate_rating(data.get("rating"))
+        if rating_error:
+            return jsonify({"error": rating_error}), 400
+
+    # Validate year if provided
+    if data.get("year") is not None:
+        year_error = validate_year(data.get("year"))
+        if year_error:
+            return jsonify({"error": year_error}), 400
+
     book = Book(
         title       = data["title"],
         author      = data["author"],
@@ -108,6 +144,18 @@ def update_book(book_id):
 
     book = Book.query.get_or_404(book_id)
     data = request.get_json()
+
+    # Validate rating if provided
+    if data.get("rating") is not None:
+        rating_error = validate_rating(data.get("rating"))
+        if rating_error:
+            return jsonify({"error": rating_error}), 400
+
+    # Validate year if provided
+    if data.get("year") is not None:
+        year_error = validate_year(data.get("year"))
+        if year_error:
+            return jsonify({"error": year_error}), 400
 
     book.title       = data.get("title",       book.title)
     book.author      = data.get("author",      book.author)
