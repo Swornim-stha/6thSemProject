@@ -250,6 +250,14 @@ def generate_cover(isbn):
     return f"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg"
 
 
+def generate_pdf_url(title, author):
+    """Generate a link to book on Open Library - simplified search"""
+    # Combine title and author for a simple search query
+    search_query = f"{title} {author}".lower().replace(" ", "+")
+    # Use simple search without field prefixes
+    return f"https://openlibrary.org/search?q={search_query}"
+
+
 def seed_books():
     with app.app_context():
         Book.query.delete()
@@ -264,6 +272,7 @@ def seed_books():
                 genre       = b["genre"],
                 description = DESCRIPTIONS[b["genre"]],
                 cover_url   = generate_cover(b["isbn"]),
+                read_url    = generate_pdf_url(b["title"], b["author"]),
                 rating      = b["rating"],
                 pages       = b["pages"],
                 year        = b["year"],

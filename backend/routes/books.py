@@ -123,6 +123,7 @@ def add_book():
         genre       = data["genre"],
         description = data["description"],
         cover_url   = data.get("cover_url", ""),
+        read_url    = data.get("read_url", ""),
         rating      = float(data.get("rating", 0.0)),
         pages       = int(data.get("pages", 0)),
         year        = int(data.get("year", 2000))
@@ -162,6 +163,7 @@ def update_book(book_id):
     book.genre       = data.get("genre",       book.genre)
     book.description = data.get("description", book.description)
     book.cover_url   = data.get("cover_url",   book.cover_url)
+    book.read_url    = data.get("read_url",    book.read_url)
     book.rating      = float(data.get("rating", book.rating))
     book.pages       = int(data.get("pages",   book.pages))
     book.year        = int(data.get("year",    book.year))

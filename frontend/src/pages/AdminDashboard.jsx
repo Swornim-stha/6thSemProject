@@ -8,6 +8,7 @@ const EMPTY_FORM = {
   genre: "",
   description: "",
   cover_url: "",
+  read_url: "",
   rating: "",
   pages: "",
   year: "",
@@ -81,6 +82,7 @@ export default function AdminDashboard() {
       genre: book.genre,
       description: book.description,
       cover_url: book.cover_url || "",
+      read_url: book.read_url || "",
       rating: book.rating,
       pages: book.pages,
       year: book.year,
@@ -517,6 +519,16 @@ function BookForm({
           name="cover_url"
           value={form.cover_url}
           placeholder="https://..."
+          onChange={onChange}
+        />
+      </Field>
+
+      <Field label="Read Book URL">
+        <input
+          className="input"
+          name="read_url"
+          value={form.read_url}
+          placeholder="https://example.com/read-book"
           onChange={onChange}
         />
       </Field>

@@ -11,6 +11,7 @@ class Book(db.Model):
     genre       = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text, nullable=False)
     cover_url   = db.Column(db.String(500), default="")
+    read_url    = db.Column(db.String(500), default="")
     rating      = db.Column(db.Float, default=0.0)
     pages       = db.Column(db.Integer, default=0)
     year        = db.Column(db.Integer, default=2000)
@@ -24,6 +25,7 @@ class Book(db.Model):
             "genre":       self.genre,
             "description": self.description,
             "cover_url":   self.cover_url,
+            "read_url":    self.read_url,
             "rating":      self.rating,
             "pages":       self.pages,
             "year":        self.year,

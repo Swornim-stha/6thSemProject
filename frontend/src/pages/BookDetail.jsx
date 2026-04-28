@@ -104,6 +104,16 @@ export default function BookDetail() {
           <div style={styles.descBox}>
             <h3 style={styles.descTitle}>About this book</h3>
             <p style={styles.desc}>{book.description}</p>
+            {book.read_url && (
+              <a
+                href={book.read_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={styles.readLink}
+              >
+                📖 Read Book Online →
+              </a>
+            )}
           </div>
 
           {/* Actions */}
@@ -259,6 +269,19 @@ const styles = {
     color: "#cbd5e1",
     fontSize: "15px",
     lineHeight: 1.7,
+  },
+  readLink: {
+    display: "inline-block",
+    marginTop: "12px",
+    color: "#6c63ff",
+    textDecoration: "none",
+    fontSize: "15px",
+    fontWeight: 600,
+    padding: "8px 16px",
+    borderRadius: "6px",
+    background: "rgba(108, 99, 255, 0.1)",
+    transition: "all 0.2s ease",
+    cursor: "pointer",
   },
   actions: {
     display: "flex",
